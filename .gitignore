@@ -17,12 +17,22 @@ bower_components/
 # Compiled source files
 dist/
 build/
+
+# Ignore the entire public folder, 
+# but allow the images within it to be pushed.
+# These files are necessary for the proper functionality of the project, 
+# especially for rendering images and the favicon 
+# when the code is pulled by other team members. 
+# Excluding these files prevents potential issues 
+# with missing assets or broken image links.
 public/
+!frontend/public/assets/
+!frontend/public/favicon.ico
 
 # Angular-specific files
 /frontend/client-app/.angular/cache/
-frontend/client-app/node_modules/
-frontend/client-app/dist/
+/frontend/client-app/node_modules/
+/frontend/client-app/dist/
 
 # Debug and test
 coverage/
