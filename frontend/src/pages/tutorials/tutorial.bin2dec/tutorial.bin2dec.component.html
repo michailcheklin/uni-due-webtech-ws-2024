@@ -1,0 +1,44 @@
+<h1>Binary to Decimal Conversion Tutorial</h1>
+
+<p>In this tutorial, you will learn how to convert a binary number (base 2) into its decimal equivalent (base 10). Follow these simple steps to understand the conversion process.</p>
+
+<h2>Steps to Convert Binary to Decimal</h2>
+<ol class="steps">
+    <li>Write down the binary number.</li>
+    <li>Starting from the rightmost digit (the least significant bit), assign powers of 2 to each digit. The rightmost digit is multiplied by 2^0, the next one by 2^1, then 2^2, and so on.</li>
+    <li>Multiply each binary digit by the corresponding power of 2.</li>
+    <li>Sum the results of these multiplications to get the decimal value.</li>
+</ol>
+
+<h2>Example 1: Convert 1011 (Binary) to Decimal</h2>
+<div class="example">
+    <p><strong>Step-by-Step Process:</strong></p>
+    <p>Binary number: <code>1011</code></p>
+    <p>Assign powers of 2 from right to left:</p>
+    <pre>1 * 2^3 = 1 * 8 = 8</pre>
+    <pre>0 * 2^2 = 0 * 4 = 0</pre>
+    <pre>1 * 2^1 = 1 * 2 = 2</pre>
+    <pre>1 * 2^0 = 1 * 1 = 1</pre>
+    <p><strong>Sum the results:</strong></p>
+    <pre>8 + 0 + 2 + 1 = 11</pre>
+    <p>The decimal equivalent of <code>1011</code> (binary) is <strong>11</strong>.</p>
+</div>
+
+<h2>Example 2: Convert 11010 (Binary) to Decimal</h2>
+<div class="example">
+    <p><strong>Step-by-Step Process:</strong></p>
+    <p>Binary number: <code>11010</code></p>
+    <p>Assign powers of 2 from right to left:</p>
+    <pre>1 * 2^4 = 1 * 16 = 16</pre>
+    <pre>1 * 2^3 = 1 * 8 = 8</pre>
+    <pre>0 * 2^2 = 0 * 4 = 0</pre>
+    <pre>1 * 2^1 = 1 * 2 = 2</pre>
+    <pre>0 * 2^0 = 0 * 1 = 0</pre>
+    <p><strong>Sum the results:</strong></p>
+    <pre>16 + 8 + 0 + 2 + 0 = 26</pre>
+    <p>The decimal equivalent of <code>11010</code> (binary) is <strong>26</strong>.</p>
+</div>
+
+<h2>Summary</h2>
+<p>To convert a binary number to decimal, you need to multiply each binary digit by its corresponding power of 2 and sum the results. This simple method allows you to easily convert any binary number to its decimal form.</p>
+
