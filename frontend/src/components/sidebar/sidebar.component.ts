@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP } from '../../module/sharedconstants';
 
 @Component({
   selector: 'app-sidebar',
@@ -10,32 +11,7 @@ import { CommonModule } from '@angular/common';
 })
 export class SidebarComponent {
   router = inject(Router)
-  sidebarLinkMap:{label:string, link:string}[] = [
-    {
-      label:"Binary to Decimal",
-      link:"/bin-to-dec"
-    },
-    {
-      label:"Binary to Hexadecimal",
-      link:"/bin-to-hex"
-    },
-    {
-      label:"Decimal to Binary",
-      link:"/dec-to-bin"
-    },
-    {
-      label:"Decimal to Hexadecimal",
-      link:"/dec-to-hex"
-    },
-    {
-      label:"Hexadecimal to Binary",
-      link:"/hex-to-bin"
-    },
-    {
-      label:"Hexadecimal to Decimal",
-      link:"/hex-to-dec"
-    },
-  ];
+  sidebarLinkMap = LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP;
   ngOnInit() {
     console.log(this.sidebarLinkMap); // Log the data to the console to ensure it's populated
   }

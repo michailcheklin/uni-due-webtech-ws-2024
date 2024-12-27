@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { SidebarComponent } from '../components/sidebar/sidebar.component';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
+import { LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP } from '../module/sharedconstants';
 
 @Component({
   selector: 'app-root',
@@ -16,32 +17,7 @@ export class AppComponent implements OnInit {
   backendData: any;
   router = inject(Router)
 
-  labelLinkMap:{label:string, link:string}[] = [
-    {
-      label:"Binary to Decimal",
-      link:"/bin-to-dec"
-    },
-    {
-      label:"Binary to Hexadecimal",
-      link:"/bin-to-hex"
-    },
-    {
-      label:"Decimal to Binary",
-      link:"/dec-to-bin"
-    },
-    {
-      label:"Decimal to Hexadecimal",
-      link:"/dec-to-hex"
-    },
-    {
-      label:"Hexadecimal to Binary",
-      link:"/hex-to-bin"
-    },
-    {
-      label:"Hexadecimal to Decimal",
-      link:"/hex-to-dec"
-    },
-  ];
+  labelLinkMap = LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP;
 
   constructor(private http: HttpClient) {}
 
