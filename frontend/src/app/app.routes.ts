@@ -6,9 +6,10 @@ import { TutorialDec2binComponent } from '../pages/tutorials/tutorial.dec2bin/tu
 import { TutorialDec2hexComponent } from '../pages/tutorials/tutorial.dec2hex/tutorial.dec2hex.component';
 import { TutorialHex2binComponent } from '../pages/tutorials/tutorial.hex2bin/tutorial.hex2bin.component';
 import { TutorialHex2decComponent } from '../pages/tutorials/tutorial.hex2dec/tutorial.hex2dec.component';
+import { HomepageComponent } from '../pages/homepage/homepage.component';
 
 export const routes: Routes = [
-    {path:'/', component:AppComponent},
+    {path:'', component:HomepageComponent},
     {path:'bin-to-dec/tutorial', component:TutorialBin2decComponent},
     {path:'bin-to-hex/tutorial', component:TutorialBin2hexComponent},
     {path:'dec-to-bin/tutorial', component:TutorialDec2binComponent},

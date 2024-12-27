@@ -1,0 +1,16 @@
+<div class="content">
+    <h1>Welcome to the BIN-DEC-HEX Mentor Tool!</h1>
+    <p>This tool is designed to teach you the conversions between the binary, 
+        decimal and hexadecimal number system. Below or on the sidebar there
+        are buttons that link to each conversion direction.</p>
+
+    <p>To start one of the task types, click on the corresponding button below.</p>
+
+    <div class="button-grid">
+        <button *ngFor="let item of labelLinkMap" class="content-button"
+        (click)="changeRoute(item.link + '/tutorial')">
+            {{item.label}}
+        </button>
+    </div>
+
+</div>

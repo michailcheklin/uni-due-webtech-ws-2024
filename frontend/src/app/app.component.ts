@@ -17,7 +17,7 @@ export class AppComponent implements OnInit {
   backendData: any;
   router = inject(Router)
 
-  labelLinkMap = LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP;
+  
 
   constructor(private http: HttpClient) {}
 
@@ -32,8 +32,4 @@ export class AppComponent implements OnInit {
     );
   }
 
-  changeRoute(newRoute:string){
-    this.router.navigate([newRoute]);
-    console.log(`Navigating to ${newRoute}`)
-  }
 }
