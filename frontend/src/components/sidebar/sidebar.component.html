@@ -1,16 +1,17 @@
 <div class="sidebar">
-    <button class="sidebar-button" (click)="changeRoute('/')">
-        <div>
-            <img src="/assets/webtech_applogo.png" width="50" height="50"/>
-        </div>
-        BIN-DEC-HEX Mentor Tool
-    </button>
-    <div class="sidebar-link-grid">
-        <button *ngFor="let item of sidebarLinkMap" 
-            (click)="changeRoute(item.link + '/tutorial')"
-            class="sidebar-button">
-            {{ item.label }}
-        </button>
-    </div> 
+	<button class="sidebar-button" (click)="changeRoute('/')">
+		<div>
+			<img src="/assets/webtech_applogo.png" width="50" height="50" />
+		</div>
+		BIN-DEC-HEX Mentor Tool
+	</button>
+	<div class="sidebar-link-grid">
+		<button
+			*ngFor="let item of sidebarLinkMap"
+			(click)="changeRoute(item.link + '/tutorial')"
+			class="sidebar-button"
+		>
+			{{ item.label }}
+		</button>
+	</div>
 </div>
-

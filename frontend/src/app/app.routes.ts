@@ -9,12 +9,11 @@ import { TutorialHex2decComponent } from '../pages/tutorials/tutorial.hex2dec/tu
 import { HomepageComponent } from '../pages/homepage/homepage.component';
 
 export const routes: Routes = [
-    {path:'', component:HomepageComponent},
-    {path:'bin-to-dec/tutorial', component:TutorialBin2decComponent},
-    {path:'bin-to-hex/tutorial', component:TutorialBin2hexComponent},
-    {path:'dec-to-bin/tutorial', component:TutorialDec2binComponent},
-    {path:'dec-to-hex/tutorial', component:TutorialDec2hexComponent},
-    {path:'hex-to-bin/tutorial', component:TutorialHex2binComponent},
-    {path:'hex-to-dec/tutorial', component:TutorialHex2decComponent},
-    
+	{ path: '', component: HomepageComponent },
+	{ path: 'bin-to-dec/tutorial', component: TutorialBin2decComponent },
+	{ path: 'bin-to-hex/tutorial', component: TutorialBin2hexComponent },
+	{ path: 'dec-to-bin/tutorial', component: TutorialDec2binComponent },
+	{ path: 'dec-to-hex/tutorial', component: TutorialDec2hexComponent },
+	{ path: 'hex-to-bin/tutorial', component: TutorialHex2binComponent },
+	{ path: 'hex-to-dec/tutorial', component: TutorialHex2decComponent },
 ];
