@@ -2,10 +2,11 @@ import { Component, inject } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP } from '../../module/sharedconstants';
+import { ButtonWithLinkComponent } from '../button-with-link/button-with-link.component';
 
 @Component({
 	selector: 'app-sidebar',
-	imports: [CommonModule],
+	imports: [CommonModule, ButtonWithLinkComponent],
 	templateUrl: './sidebar.component.html',
 	styleUrl: './sidebar.component.css',
 })

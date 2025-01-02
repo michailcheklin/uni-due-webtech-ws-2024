@@ -11,12 +11,10 @@
 	</p>
 
 	<div class="button-grid">
-		<button
+		<app-button-with-link
 			*ngFor="let item of labelLinkMap"
-			class="content-button"
-			(click)="changeRoute(item.link + '/tutorial')"
-		>
-			{{ item.label }}
-		</button>
+			text="{{ item.label }}"
+			route="{{ item.link + '/tutorial' }}"
+		/>
 	</div>
 </div>

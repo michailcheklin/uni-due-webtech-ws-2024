@@ -5,13 +5,12 @@
 		</div>
 		BIN-DEC-HEX Mentor Tool
 	</button>
+
 	<div class="sidebar-link-grid">
-		<button
+		<app-button-with-link
 			*ngFor="let item of sidebarLinkMap"
-			(click)="changeRoute(item.link + '/tutorial')"
-			class="sidebar-button"
-		>
-			{{ item.label }}
-		</button>
+			text="{{ item.label }}"
+			route="{{ item.link + '/tutorial' }}"
+		/>
 	</div>
 </div>
