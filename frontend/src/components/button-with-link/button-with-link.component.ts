@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 
 @Component({
@@ -10,8 +10,8 @@ import { RouterModule, Router } from '@angular/router';
 export class ButtonWithLinkComponent {
 	router = inject(Router);
 
-	text: string = '';
-	route: string = '';
+	@Input() text: string = '';
+	@Input() route: string = '';
 
 	changeRoute(newRoute: string) {
 		this.router.navigate([newRoute]);
