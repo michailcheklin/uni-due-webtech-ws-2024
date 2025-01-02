@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
-import { ButtonWithLinkComponent } from '../../components/button-with-link/button-with-link.component';
+import { ButtonWithLinkComponent } from '../../../components/button-with-link/button-with-link.component';
 
 @Component({
 	selector: 'app-error.notfound',
