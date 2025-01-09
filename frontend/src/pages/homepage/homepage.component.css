@@ -3,4 +3,12 @@
 	grid-template-columns: repeat(3, 1fr);
 	grid-template-rows: repeat(2, 1fr);
 	gap: 10px;
+
+	/* Limit the grid width */
+	width: 90vw;
+
+	/* The maximum width, clamped to the specified width of the viewport */
+	max-width: 60%;
+
+	min-width: 10%;
 }
