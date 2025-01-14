@@ -1,14 +1,13 @@
 .button-grid {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	grid-template-rows: repeat(2, 1fr);
+	grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
 	gap: 10px;
+}
 
-	/* Limit the grid width */
-	width: 90vw;
-
-	/* The maximum width, clamped to the specified width of the viewport */
-	max-width: 60%;
-
-	min-width: 10%;
+@media (min-width: 600px) {
+	/* Fixed 2x3 grid for wider screens */
+	.button-grid {
+		grid-template-columns: repeat(3, 1fr);
+		grid-template-rows: repeat(2, 1fr);
+	}
 }
