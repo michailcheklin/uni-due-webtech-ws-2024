@@ -13,9 +13,7 @@ import { ButtonWithLinkComponent } from '../button-with-link/button-with-link.co
 export class SidebarComponent {
 	router = inject(Router);
 	sidebarLinkMap = LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP;
-	ngOnInit() {
-		console.log(this.sidebarLinkMap); // Log the data to the console to ensure it's populated
-	}
+	ngOnInit() {}
 
 	changeRoute(newRoute: string) {
 		this.router.navigate([newRoute]);
