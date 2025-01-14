@@ -2,6 +2,10 @@
 	width: 100%;
 	background-color: #333;
 	color: white;
-	line-height: 1.25; /* Sets the height of one line of text */
-	min-height: calc(1.5em * 2); /* Ensures at least 2 lines of text height */
+
+	/* This CSS code ensures at least 2 lines of text height.
+	* For prettier format, the lines are slightly taller than the text itself.
+	*/
+	line-height: 1.25;
+	min-height: calc(1.5em * 2);
 }

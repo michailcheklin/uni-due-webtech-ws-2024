@@ -7,9 +7,13 @@
 	flex-direction: column;
 	justify-content: center;
 	align-items: left;
-	height: 100%; /* To take the maximum space on the page */
-	width: calc(
-		100vw-250px
-	); /* Prevents the non-sidebar content to be out of window width when at 100% zoom*/
-	box-sizing: border-box; /* Ensure padding is included in the width */
+
+	/* Prevents the non-sidebar content to be out of window width when at 100% zoom*/
+	width: calc(100vw-250px);
+
+	/* Ensures that padding is included in the width calculation */
+	box-sizing: border-box;
+
+	/* Ensures that the maximum space on the remaining page is used */
+	height: 100%;
 }
