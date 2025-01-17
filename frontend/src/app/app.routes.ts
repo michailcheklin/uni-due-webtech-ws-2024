@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { AppComponent } from './app.component';
 import { TutorialBin2decComponent } from '../pages/tutorials/tutorial.bin2dec/tutorial.bin2dec.component';
 import { TutorialBin2hexComponent } from '../pages/tutorials/tutorial.bin2hex/tutorial.bin2hex.component';
 import { TutorialDec2binComponent } from '../pages/tutorials/tutorial.dec2bin/tutorial.dec2bin.component';

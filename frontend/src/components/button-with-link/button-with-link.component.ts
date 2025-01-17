@@ -1,5 +1,5 @@
 import { Component, inject, Input } from '@angular/core';
-import { RouterModule, Router } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'app-button-with-link',
