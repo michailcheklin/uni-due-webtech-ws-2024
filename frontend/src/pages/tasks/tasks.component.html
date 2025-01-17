@@ -1,0 +1,21 @@
+<div *ngIf="currentTask" class="task-card">
+    <h3>Task {{ currentTask.id -1 }}</h3>
+    <p>{{ currentTask.description }}</p>
+    <input
+      type="text"
+      [(ngModel)]="answerInputs[currentTask.id]"
+      placeholder="Enter your answer"
+    />
+    <button (click)="submitAnswer()">Submit Answer</button>
+    <p *ngIf="feedbackMessage">{{ feedbackMessage }}</p>
+  </div>
+  
+  <div *ngIf="!currentTask">
+    <p>No tasks yet. Click "Generate Task" to start!</p>
+  </div>
+  
+  <div class="controls">
+    <button (click)="generateNextTask()">Generate Task</button>
+    <p>Tasks generated: {{ generatedTaskCount }} / {{ maxTasks }}</p>
+  </div>
+  

@@ -7,6 +7,10 @@ import { TutorialHex2binComponent } from '../pages/tutorials/tutorial.hex2bin/tu
 import { TutorialHex2decComponent } from '../pages/tutorials/tutorial.hex2dec/tutorial.hex2dec.component';
 import { HomepageComponent } from '../pages/homepage/homepage.component';
 import { ErrorNotfoundComponent } from '../pages/errors/error.notfound/error.notfound.component';
+import { TasksComponent } from '../pages/tasks/tasks.component';
+// Add this route:
+
+
 export const routes: Routes = [
 	{ path: '', component: HomepageComponent },
 	{ path: 'bin-to-dec/tutorial', component: TutorialBin2decComponent },
@@ -15,5 +19,7 @@ export const routes: Routes = [
 	{ path: 'dec-to-hex/tutorial', component: TutorialDec2hexComponent },
 	{ path: 'hex-to-bin/tutorial', component: TutorialHex2binComponent },
 	{ path: 'hex-to-dec/tutorial', component: TutorialHex2decComponent },
+	{ path: 'tasks/bin2dec', component: TasksComponent },
+	{ path: 'tasks/:type', component: TasksComponent },
 	{ path: '**', component: ErrorNotfoundComponent },
 ];
