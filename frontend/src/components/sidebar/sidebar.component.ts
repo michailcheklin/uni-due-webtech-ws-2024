@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP } from '../../module/sharedconstants';
 import { ButtonWithLinkComponent } from '../button-with-link/button-with-link.component';
+import { changeRoute } from '../../module/sharedconstants';
 
 @Component({
 	selector: 'app-sidebar',
@@ -15,8 +16,5 @@ export class SidebarComponent {
 	sidebarLinkMap = LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP;
 	ngOnInit() {}
 
-	changeRoute(newRoute: string) {
-		this.router.navigate([newRoute]);
-		console.log(`Navigating to ${newRoute}`);
-	}
+	navigateToHomepage = () => changeRoute(this.router, '', {});
 }

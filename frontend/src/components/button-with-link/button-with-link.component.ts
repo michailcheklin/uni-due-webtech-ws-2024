@@ -1,5 +1,6 @@
 import { Component, inject, Input } from '@angular/core';
 import { Router } from '@angular/router';
+import { changeRoute } from '../../module/sharedconstants';
 
 @Component({
 	selector: 'app-button-with-link',
@@ -22,13 +23,5 @@ export class ButtonWithLinkComponent {
 	@Input() route: string = '';
 	@Input() queryParams: Object = {};
 
-	changeRoute(newRoute: string, queryParams: Object) {
-		console.log(
-			`Attempting to navigate to ${newRoute} with the params ${queryParams}`
-		);
-		this.router.navigate([newRoute], { queryParams }).then(
-			(success) => console.log('Navigation success:', success),
-			(error) => console.error('Navigation error:', error)
-		);
-	}
+	changeRoute = () => changeRoute(this.router, this.route, this.queryParams);
 }
