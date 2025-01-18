@@ -22,7 +22,10 @@ export class ButtonWithLinkComponent {
 	@Input() route: string = '';
 
 	changeRoute(newRoute: string) {
-		this.router.navigate([newRoute]);
-		console.log(`Navigating to ${newRoute}`);
+		console.log(`Attempting to navigate to ${newRoute}`);
+		this.router.navigate([newRoute]).then(
+			(success) => console.log('Navigation success:', success),
+			(error) => console.error('Navigation error:', error)
+		);
 	}
 }
