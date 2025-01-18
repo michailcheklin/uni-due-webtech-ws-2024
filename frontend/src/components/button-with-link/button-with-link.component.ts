@@ -16,6 +16,7 @@ export class ButtonWithLinkComponent {
 	 *
 	 * text - The label displayed on the button.
 	 * route - The route path to navigate to when the button is clicked.
+	 * queryParams - The params that are additionally given as a query (after the ?)
 	 */
 	router = inject(Router);
 
