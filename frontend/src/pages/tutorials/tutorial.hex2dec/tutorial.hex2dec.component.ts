@@ -1,17 +1,10 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ButtonWithLinkComponent } from '../../../components/button-with-link/button-with-link.component';
 
 @Component({
 	selector: 'app-tutorial.hex2dec',
-	imports: [],
+	imports: [ButtonWithLinkComponent],
 	templateUrl: './tutorial.hex2dec.component.html',
 	styleUrl: './tutorial.hex2dec.component.css',
 })
-export class TutorialHex2decComponent {
-	
-		constructor(private router: Router) {}
-	
-	  startTasks() {
-		this.router.navigate(['/tasks/hex2dec'], { queryParams: { type: 'HEX-DEC' } });
-	  }
-}
+export class TutorialHex2decComponent {}

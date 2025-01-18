@@ -1,24 +1,12 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { ButtonWithLinkComponent } from '../../../components/button-with-link/button-with-link.component';
 
 @Component({
-  selector: 'app-tutorial-bin2dec',
-  templateUrl: './tutorial.bin2dec.component.html',
-  styleUrls: ['./tutorial.bin2dec.component.css'],
-  standalone: true,
-  imports: [CommonModule, RouterModule], // Import necessary modules
+	selector: 'app-tutorial-bin2dec',
+	templateUrl: './tutorial.bin2dec.component.html',
+	styleUrls: ['./tutorial.bin2dec.component.css'],
+	standalone: true,
+	imports: [CommonModule, ButtonWithLinkComponent], // Import necessary modules
 })
-export class TutorialBin2decComponent {
-  constructor(private router: Router) {}
-
-  startTasks() {
-	console.log('Navigating to tasks...'); // Debug log
-	this.router.navigate(['/tasks/bin2dec']).then(
-	  success => console.log('Navigation success:', success),
-	  error => console.error('Navigation error:', error)
-	);
-  }
-  
-}
+export class TutorialBin2decComponent {}

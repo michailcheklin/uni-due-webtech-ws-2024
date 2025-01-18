@@ -133,4 +133,8 @@
 
 <h1>Hexadecimal to Binary Conversion Tutorial</h1>
 <p>Learn how to convert binary hexadecimal to Binary.</p>
-<button (click)="startTasks()">Start Tasks</button>
+<app-button-with-link
+	text="Start Tasks"
+	route="/tasks/hex2bin"
+	[queryParams]="{ type: 'HEX-BIN' }"
+/>

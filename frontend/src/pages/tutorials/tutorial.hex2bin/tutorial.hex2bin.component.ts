@@ -1,17 +1,10 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ButtonWithLinkComponent } from '../../../components/button-with-link/button-with-link.component';
 
 @Component({
 	selector: 'app-tutorial.hex2bin',
-	imports: [],
+	imports: [ButtonWithLinkComponent],
 	templateUrl: './tutorial.hex2bin.component.html',
 	styleUrl: './tutorial.hex2bin.component.css',
 })
-export class TutorialHex2binComponent {
-	
-	constructor(private router: Router) {}
-
-  startTasks() {
-    this.router.navigate(['/tasks/hex2bin'], { queryParams: { type: 'HEX-BIN' } });
-  }
-}
+export class TutorialHex2binComponent {}

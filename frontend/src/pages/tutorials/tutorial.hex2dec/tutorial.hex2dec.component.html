@@ -73,4 +73,8 @@
 
 <h1>Hexadecimal to Decimal Conversion Tutorial</h1>
 <p>Learn how to convert binary hexadecimal to decimal.</p>
-<button (click)="startTasks()">Start Tasks</button>
+<app-button-with-link
+	text="Start Tasks"
+	route="/tasks/hex2dec"
+	[queryParams]="{ type: 'HEX-DEC' }"
+/>

@@ -1,14 +1,10 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ButtonWithLinkComponent } from '../../../components/button-with-link/button-with-link.component';
 
 @Component({
 	selector: 'app-tutorial.dec2bin',
-	imports: [],
+	imports: [ButtonWithLinkComponent],
 	templateUrl: './tutorial.dec2bin.component.html',
 	styleUrl: './tutorial.dec2bin.component.css',
 })
-export class TutorialDec2binComponent {constructor(private router: Router) {}
-
-startTasks() {
-  this.router.navigate(['/tasks/dec2bin'], { queryParams: { type: 'DEC-BIN' } });
-}}
+export class TutorialDec2binComponent {}
