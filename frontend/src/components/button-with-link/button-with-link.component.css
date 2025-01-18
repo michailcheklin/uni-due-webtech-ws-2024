@@ -1,5 +1,6 @@
 .content-button {
 	width: 100%;
+	max-width: 300px;
 	background-color: #333;
 	color: white;
 
