@@ -25,6 +25,7 @@ export class TasksComponent {
 	answerInputs: { [key: number]: string } = {}; // Store user answers
 	feedbackMessage: string = ''; // Feedback for user's answer
 	conversionType: string = '';
+	targetNumberBase: number = -1;
 
 	constructor(private route: ActivatedRoute) {
 		this.route.queryParams.subscribe((params) => {
@@ -43,16 +44,19 @@ export class TasksComponent {
 				number = this.generateRandomNumber();
 				description = `Convert the binary number ${number} to decimal.`;
 				correctAnswer = parseInt(number, 2).toString();
+				this.targetNumberBase = 10;
 				break;
 			case 'DEC-BIN':
 				number = Math.floor(Math.random() * 1000).toString(); // Decimal
 				description = `Convert the decimal number ${number} to binary.`;
 				correctAnswer = parseInt(number, 10).toString(2);
+				this.targetNumberBase = 2;
 				break;
 			case 'BIN-HEX':
 				number = this.generateRandomNumber();
 				description = `Convert the binary number ${number} to hexadecimal.`;
 				correctAnswer = parseInt(number, 2).toString(16).toUpperCase();
+				this.targetNumberBase = 16;
 				break;
 			case 'HEX-BIN':
 				number = Math.floor(Math.random() * 255)
@@ -60,11 +64,13 @@ export class TasksComponent {
 					.toUpperCase(); // Hexadecimal
 				description = `Convert the hexadecimal number ${number} to binary.`;
 				correctAnswer = parseInt(number, 16).toString(2);
+				this.targetNumberBase = 2;
 				break;
 			case 'DEC-HEX':
 				number = Math.floor(Math.random() * 1000).toString(); // Decimal
 				description = `Convert the decimal number ${number} to hexadecimal.`;
 				correctAnswer = parseInt(number, 10).toString(16).toUpperCase();
+				this.targetNumberBase = 16;
 				break;
 			case 'HEX-DEC':
 				number = Math.floor(Math.random() * 255)
@@ -72,13 +78,14 @@ export class TasksComponent {
 					.toUpperCase(); // Hexadecimal
 				description = `Convert the hexadecimal number ${number} to decimal.`;
 				correctAnswer = parseInt(number, 16).toString();
+				this.targetNumberBase = 10;
 				break;
 			default:
 				number = '';
 				description = 'Invalid conversion type.';
 				correctAnswer = '';
 		}
-
+		console.log({ id: taskId, description, number, correctAnswer });
 		return { id: taskId, description, number, correctAnswer };
 	}
 
@@ -132,7 +139,10 @@ export class TasksComponent {
 	submitAnswer() {
 		if (this.currentTask) {
 			const userAnswer = this.answerInputs[this.currentTask.id];
-			if (parseInt(userAnswer, 10) === this.currentTask.correctAnswer) {
+			if (
+				parseInt(userAnswer, this.targetNumberBase) ===
+				parseInt(this.currentTask.correctAnswer, this.targetNumberBase)
+			) {
 				this.feedbackMessage = 'Correct!';
 			} else {
 				this.feedbackMessage = 'Wrong. Try again!';
