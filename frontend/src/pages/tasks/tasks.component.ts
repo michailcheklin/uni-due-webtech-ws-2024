@@ -85,7 +85,7 @@ export class TasksComponent {
 				description = 'Invalid conversion type.';
 				correctAnswer = '';
 		}
-		console.log({ id: taskId, description, number, correctAnswer });
+
 		return { id: taskId, description, number, correctAnswer };
 	}
 
