@@ -6,6 +6,11 @@ This tool has the intention to give an opportunity to practise the conversion be
 
 ## Features
 
+-   Separate page per conversion type
+-   Randomized generation of tasks
+-   Submission of answers via text field
+-   Feedback after submitting the answers
+
 ## Screenshots
 
 ## Technology used
