@@ -25,6 +25,30 @@ This tool has the intention to give an opportunity to practise the conversion be
 
 ## Components
 
+### Sidebar
+
+The sidebar contains quick links to reach the different conversion modes and to return to the homepage.
+
+### Homepage
+
+In the homepage the project is briefly described. Below the description there are the links to the different conversion task types: BIN-DEC, BIN-HEX, DEC-BIN, DEC-HEX, HEX-BIN, HEX-DEC.
+
+### Tutorials
+
+After selecting a conversion mode, a tutorial is shown which explains in detail and with examples on how to solve the conversion tasks of the corresponding mode. After having read the tutorial the button below links to the tasks.
+
+### Task page
+
+In the task page the task is done. The answer is submitted by typing it into the text field provided. Clicking "Submit" links you to the next task until 10 tasks are done. Clicking "Submit" after the 10th task links you to the result page.
+
+### Result page
+
+After having all tasks done, the results are shown. For every task is shown whether the task was done correctly and a feedback message based on the percentage of correct tasks is displayed. The user gets the opportunity to do another task of the same conversion type or to return to the homepage.
+
+### Error 404 page
+
+If an invalid route is entered, there will be a Error 404 page displayed. By providing a button to return to the homepage, the user gets the possibility to quickly correct the error to resume their visit.
+
 ## How to run and deploy the project
 
 ## Contributors
