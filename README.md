@@ -15,6 +15,18 @@ This tool has the intention to give an opportunity to practise the conversion be
 
 ## Technology used
 
+### Tools used
+
+-   MEAN Stack, i. e.
+    -   MongoDB
+    -   Express
+    -   Angular
+    -   Node.js
+-   Deployment:
+-   VCS: Gitlab
+
+### Components
+
 ## How to run and deploy the project
 
 ## Contributors
