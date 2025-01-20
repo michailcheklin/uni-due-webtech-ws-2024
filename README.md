@@ -2,7 +2,7 @@
 
 ## Description
 
-This tool has the intention to give an opportunity to practise the conversion between the binary, decimal and hexadecimal number systems
+This tool has the intention to give an opportunity to practise the conversion between the binary, decimal and hexadecimal number systems.
 
 ## Features
 
