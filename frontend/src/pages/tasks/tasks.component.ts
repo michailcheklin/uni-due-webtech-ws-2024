@@ -103,7 +103,7 @@ export class TasksComponent {
 
 	generateRandomNumber(): string {
 		if (this.conversionType === 'BIN-DEC') {
-			return (Math.random() * 1023).toString(2); // Binary
+			return Math.round(Math.random() * 1023).toString(2); // Binary
 		} else if (this.conversionType === 'DEC-BIN') {
 			return Math.floor(Math.random() * 1000).toString(); // Decimal
 		} else if (this.conversionType === 'HEX-BIN') {
