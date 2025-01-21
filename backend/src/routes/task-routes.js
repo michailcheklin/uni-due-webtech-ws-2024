@@ -1,8 +1,9 @@
 const express = require("express");
-const { getAllTasks } = require("../task-controller"); 
+const { getAllTasks, createTask } = require("../task-controller"); 
 
 const router = express.Router();
 
 router.get("/get-all-tasks", getAllTasks);
+router.post("/create-task", createTask)
 
 module.exports = router;
