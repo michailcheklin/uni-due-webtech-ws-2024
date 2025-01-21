@@ -3,7 +3,7 @@ const Task = require("../models/task-model")
 
 /* Returns the list of all tasks in the database
 Relevant for calculating the stats */
-exports.getAllTasks = async (req, res) => {
+exports.getAllTasks = async (_, res) => {
     try{
         const tasks = await Task.find();
         res.status(200).json(tasks);
@@ -19,7 +19,7 @@ exports.getAllTasks = async (req, res) => {
 a conversion mode in the homepage */
 exports.createTask = async (req, res) => {
     try{
-       const {body, url} = req;
+       const {body} = req;
        const {type} = body;
 
        if(["bin2dec", "bin2hex", "dec2bin", "dec2hex", "hex2bin", "hex2dec"]
@@ -50,7 +50,7 @@ exports.createTask = async (req, res) => {
 exports.pushAnswerToTask = async (req, res) => {
 
     try{
-        const {body, url} = req;
+        const {body} = req;
         const {taskID, taskName, givenAnswer, correctAnswer} = body;
 
         const selectedTask = await Task.findById(taskID);
