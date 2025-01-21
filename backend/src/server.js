@@ -1,27 +1,33 @@
-const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors');
+const express = require("express");
+const path = require("path");
+const mongoose = require("mongoose");
+
+PORT = process.env.PORT | 3000;
+MONGO_URI = "mongodb://127.0.0.1:27017/express-lecture";
 
 const app = express();
-const PORT = 3000;
-const DB_URI = 'mongodb://127.0.0.1:27017/mean-stack';
 
-// Middleware
-app.use(cors());
 app.use(express.json());
 
-// Database connection
-mongoose
-	.connect(DB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
-	.then(() => console.log('Connected to MongoDB'))
-	.catch((err) => console.error(err));
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
 
-// Basic route
-app.get('/', (req, res) => {
-	res.send({ response: 'MEAN Stack Backend is running' });
+mongoose
+  .connect(MONGO_URI)
+  .then(() => {
+    console.log("Connected to MongoDB");
+  })
+  .catch((error) => {
+    console.error("Error connecting to MongoDB", error);
+    process.exit(1);
+  });
+
+app.get("/", (_, res) => {
+  res.render("index");
 });
 
-// Start the server
+
+
 app.listen(PORT, () => {
-	console.log(`Server is running on http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
