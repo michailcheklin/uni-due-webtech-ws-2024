@@ -15,6 +15,8 @@ exports.getAllTasks = async (req, res) => {
     }
 }
 
+/* Creates a task in the database if one is started by selecting
+a conversion mode in the homepage */
 exports.createTask = async (req, res) => {
     try{
        const {body, url} = req;
@@ -44,6 +46,7 @@ exports.createTask = async (req, res) => {
     }
 }
 
+/* Pushes one answer to the task when submitting */
 exports.pushAnswerToTask = async (req, res) => {
 
     try{
