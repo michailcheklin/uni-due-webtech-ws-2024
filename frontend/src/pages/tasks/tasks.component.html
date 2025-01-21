@@ -6,21 +6,18 @@
 		[(ngModel)]="answerInputs[currentTask.id]"
 		placeholder="Enter your answer"
 	/>
-	<div>
-		<button class="task-button" (click)="submitAnswer()">
-			Submit Answer
-		</button>
-	</div>
-	<p *ngIf="feedbackMessage">{{ feedbackMessage }}</p>
 </div>
 
 <div *ngIf="!currentTask">
-	<p>No tasks yet. Click "Generate Task" to start!</p>
+	<p>No tasks yet. Click "Start" to start!</p>
+	<div>
+		<button class="task-button" (click)="generateNextTask()">Start</button>
+	</div>
+</div>
+<div *ngIf="currentTask">
+	<div>
+		<button class="task-button" (click)="generateNextTask()">Submit</button>
+	</div>
 </div>
 
-<div>
-	<button class="task-button" (click)="generateNextTask()">
-		Generate Task
-	</button>
-</div>
 <p>Tasks generated: {{ generatedTaskCount }} / {{ maxTasks }}</p>

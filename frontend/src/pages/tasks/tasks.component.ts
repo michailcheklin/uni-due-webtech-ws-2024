@@ -135,18 +135,4 @@ export class TasksComponent {
 			alert(`Task ${taskId}: Incorrect. Try again.`);
 		}
 	}
-
-	submitAnswer() {
-		if (this.currentTask) {
-			const userAnswer = this.answerInputs[this.currentTask.id];
-			if (
-				parseInt(userAnswer, this.targetNumberBase) ===
-				parseInt(this.currentTask.correctAnswer, this.targetNumberBase)
-			) {
-				this.feedbackMessage = 'Correct!';
-			} else {
-				this.feedbackMessage = 'Wrong. Try again!';
-			}
-		}
-	}
 }
