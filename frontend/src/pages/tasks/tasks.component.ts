@@ -26,20 +26,15 @@ export class TasksComponent implements OnInit {
 	constructor(private route: ActivatedRoute) {}
 
 	ngOnInit() {
-		console.log(this);
 		this.taskID = this.route.snapshot.paramMap.get('taskID');
 		this.taskType = this.route.snapshot.paramMap.get('type');
-		debugger;
 
 		const entry = LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP.find(
 			(item) => item.abbreviation === this.taskType
 		);
-		debugger;
 
 		if (entry) {
-			debugger;
 			this.sourceBase = entry.sourceBase;
-			debugger;
 			this.targetBase = entry.targetBase;
 		}
 
