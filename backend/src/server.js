@@ -3,11 +3,14 @@ const path = require("path");
 const mongoose = require("mongoose");
 
 PORT = process.env.PORT | 3000;
-MONGO_URI = "mongodb://127.0.0.1:27017/express-lecture";
+MONGO_URI = "mongodb://127.0.0.1:27017/bin-dec-hex-mentor";
 const app = express();
+
+app.use(express.json());
+
 const taskRoutes = require("./routes/task-routes")
 
-app.use("/", taskRoutes)
+app.use("/tasks", taskRoutes)
 
 /* App-wide logging middleware:
 Any request which is sent to the backend
@@ -20,8 +23,19 @@ app.use((req, res, next) => {
   next();
 })
 
+/* App-wide error handling middleware:
+If a server-internal error occurs anywhere in the application,
+the frontend recieves a HTTP 500 error status message
+with the contents of the error */
+app.use((err, req, res, next) => {
+  console.error("Server Error:", err.message);
+  res.status(500).json({
+    message: "Internal Server Error",
+    error: err.message,
+  });
+})
 
-app.use(express.json());
+
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -40,17 +54,6 @@ app.get("/", (_, res) => {
   res.render("index");
 });
 
-/* App-wide error handling middleware:
-If a server-internal error occurs anywhere in the application,
-the frontend recieves a HTTP 500 error status message
-with the contents of the error */
-app.use((err, req, res, next) => {
-  console.error("Server Error:", err.message);
-  res.status(500).json({
-    message: "Internal Server Error",
-    error: err.message,
-  });
-})
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

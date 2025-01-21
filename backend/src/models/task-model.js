@@ -25,4 +25,4 @@ const taskSchema = new Schema({
     }]
 });
 
-mongoose.exports = mongoose.model("Task", taskSchema)
+module.exports = mongoose.model("Task", taskSchema)
