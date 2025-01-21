@@ -5,6 +5,9 @@ const mongoose = require("mongoose");
 PORT = process.env.PORT | 3000;
 MONGO_URI = "mongodb://127.0.0.1:27017/express-lecture";
 const app = express();
+const taskRoutes = require("./routes/task-routes")
+
+app.use("/", taskRoutes)
 
 /* App-wide logging middleware:
 Any request which is sent to the backend
