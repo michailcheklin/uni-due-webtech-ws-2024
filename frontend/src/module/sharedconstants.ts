@@ -1,16 +1,55 @@
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+
+export const apiURL = 'http://localhost:3000';
 
 /*
  * This map serves the purpose to associate the link list items
  * in the homepage and in the sidebar to the appropriate routes.
  */
 export const LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP = [
-	{ label: 'Binary to Decimal', link: '/bin-to-dec' },
-	{ label: 'Binary to Hexadecimal', link: '/bin-to-hex' },
-	{ label: 'Decimal to Binary', link: '/dec-to-bin' },
-	{ label: 'Decimal to Hexadecimal', link: '/dec-to-hex' },
-	{ label: 'Hexadecimal to Binary', link: '/hex-to-bin' },
-	{ label: 'Hexadecimal to Decimal', link: '/hex-to-dec' },
+	{
+		label: 'Binary to Decimal',
+		link: '/bin-to-dec',
+		abbreviation: 'bin-dec',
+		sourceBase: 2,
+		targetBase: 10,
+	},
+	{
+		label: 'Binary to Hexadecimal',
+		link: '/bin-to-hex',
+		abbreviation: 'bin-hex',
+		sourceBase: 2,
+		targetBase: 16,
+	},
+	{
+		label: 'Decimal to Binary',
+		link: '/dec-to-bin',
+		abbreviation: 'dec-bin',
+		sourceBase: 10,
+		targetBase: 2,
+	},
+	{
+		label: 'Decimal to Hexadecimal',
+		link: '/dec-to-hex',
+		abbreviation: 'dec-hex',
+		sourceBase: 10,
+		targetBase: 16,
+	},
+	{
+		label: 'Hexadecimal to Binary',
+		link: '/hex-to-bin',
+		abbreviation: 'hex-bin',
+		sourceBase: 16,
+		targetBase: 2,
+	},
+	{
+		label: 'Hexadecimal to Decimal',
+		link: '/hex-to-dec',
+		abbreviation: 'hex-dec',
+		sourceBase: 16,
+		targetBase: 10,
+	},
 ];
 
 /*

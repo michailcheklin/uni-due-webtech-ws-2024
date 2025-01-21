@@ -1,12 +1,20 @@
 const express = require("express");
 const path = require("path");
 const mongoose = require("mongoose");
+const cors = require("cors");
 
 PORT = process.env.PORT | 3000;
 MONGO_URI = "mongodb://127.0.0.1:27017/bin-dec-hex-mentor";
 const app = express();
 
 app.use(express.json());
+app.use(cors({
+  origin:[
+    "http://localhost:4200",
+    "http://localhost:3000"
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE"],
+}))
 
 const taskRoutes = require("./routes/task-routes")
 

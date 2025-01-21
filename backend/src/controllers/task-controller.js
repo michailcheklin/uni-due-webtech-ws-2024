@@ -22,14 +22,15 @@ exports.createTask = async (req, res) => {
        const {body} = req;
        const {type} = body;
 
-       if(["bin2dec", "bin2hex", "dec2bin", "dec2hex", "hex2bin", "hex2dec"]
+       if(["bin-dec", "bin-hex", "dec-bin", "dec-hex", "hex-bin", "hex-dec"]
         .includes(type.toLowerCase())){
-            await Task.create({
+            const newTask = await Task.create({
                 type,
                 tasks: [],
             });
             res.status(201).json({
-                message: "Task successfully created"
+                message: "Task successfully created",
+                taskID: newTask._id
             })
         } else {
             res.status(400).json({

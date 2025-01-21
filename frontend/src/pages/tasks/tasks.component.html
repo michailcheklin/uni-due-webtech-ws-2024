@@ -1,23 +1,14 @@
-<div *ngIf="currentTask" class="task-card">
-	<h3>Task {{ currentTask.id - 1 }}</h3>
-	<p>{{ currentTask.description }}</p>
+<h1>
+	Convert the following numbers from {{ getNameOfNumberBase(sourceBase) }} to
+	{{ getNameOfNumberBase(targetBase) }}
+</h1>
+<div *ngFor="let item of tasks">
+	<p>Convert {{ item.taskName }} to {{ getNameOfNumberBase(targetBase) }}</p>
 	<input
 		type="text"
-		[(ngModel)]="answerInputs[currentTask.id]"
+		[(ngModel)]="answerInputs[item.index]"
 		placeholder="Enter your answer"
 	/>
 </div>
 
-<div *ngIf="!currentTask">
-	<p>No tasks yet. Click "Start" to start!</p>
-	<div>
-		<button class="task-button" (click)="generateNextTask()">Start</button>
-	</div>
-</div>
-<div *ngIf="currentTask">
-	<div>
-		<button class="task-button" (click)="generateNextTask()">Submit</button>
-	</div>
-</div>
-
-<p>Tasks generated: {{ generatedTaskCount }} / {{ maxTasks }}</p>
+<button class="task-button" (click)="redirectToResults()">Submit</button>

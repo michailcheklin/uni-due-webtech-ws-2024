@@ -10,7 +10,6 @@ import { ErrorNotfoundComponent } from '../pages/errors/error.notfound/error.not
 import { TasksComponent } from '../pages/tasks/tasks.component';
 // Add this route:
 
-
 export const routes: Routes = [
 	{ path: '', component: HomepageComponent },
 	{ path: 'bin-to-dec/tutorial', component: TutorialBin2decComponent },
@@ -19,7 +18,6 @@ export const routes: Routes = [
 	{ path: 'dec-to-hex/tutorial', component: TutorialDec2hexComponent },
 	{ path: 'hex-to-bin/tutorial', component: TutorialHex2binComponent },
 	{ path: 'hex-to-dec/tutorial', component: TutorialHex2decComponent },
-	{ path: 'tasks/bin2dec', component: TasksComponent },
-	{ path: 'tasks/:type', component: TasksComponent },
+	{ path: 'tasks/:type/:taskID', component: TasksComponent },
 	{ path: '**', component: ErrorNotfoundComponent },
 ];
