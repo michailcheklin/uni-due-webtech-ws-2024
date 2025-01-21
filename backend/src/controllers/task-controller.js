@@ -43,3 +43,34 @@ exports.createTask = async (req, res) => {
         })
     }
 }
+
+exports.pushAnswerToTask = async (req, res) => {
+
+    try{
+        const {body, url} = req;
+        const {taskID, taskName, givenAnswer, correctAnswer} = body;
+
+        const selectedTask = await Task.findById(taskID);
+        const currentAnswerList = selectedTask.tasks;
+        const currentAmountOfAnswers = currentAnswerList.length
+        currentAnswerList.push({
+            index: currentAmountOfAnswers+1,
+            taskName,
+            givenAnswer,
+            correctAnswer
+        })
+
+        await selectedTask.save();
+        res.status(201).json({
+            message: "Successfully pushed answer to task"
+        });
+
+
+    } catch(error){
+        console.error("Error pushing answer")
+        res.status(500).json({
+            message: "Server error", error
+        })
+    }
+
+}
