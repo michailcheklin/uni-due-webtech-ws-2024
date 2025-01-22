@@ -5,7 +5,9 @@ import { FormsModule } from '@angular/forms';
 import {
 	LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP,
 	AMOUNT_OF_EXERCISES_PER_TASK,
+	apiURL,
 } from '../../module/sharedconstants';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
 	selector: 'app-tasks',
@@ -27,6 +29,7 @@ export class TasksComponent implements OnInit {
 	targetBase: number = 0;
 
 	route = inject(ActivatedRoute);
+	httpClient = inject(HttpClient);
 
 	ngOnInit() {
 		this.taskID = this.route.snapshot.paramMap.get('taskID');
@@ -55,8 +58,28 @@ export class TasksComponent implements OnInit {
 		return Math.floor(Math.random() * 1000);
 	}
 
-	redirectToResults() {
-		alert('Redirect to Results coming soon.');
+	async redirectToResults() {
+		for (let i = 0; i < AMOUNT_OF_EXERCISES_PER_TASK; i++) {
+			this.httpClient
+				.put(`${apiURL}/tasks/push-answer`, {
+					taskID: this.taskID,
+					taskName: this.tasks[i].taskName,
+					givenAnswer: this.answerInputs[i],
+					correctAnswer: this.tasks[i].correctAnswer,
+				})
+				.subscribe(
+					(response) => {
+						console.log('Request successful:', response);
+					},
+					(error) => {
+						console.error('Request error:', error);
+					}
+				);
+		}
+
+		alert(
+			'Answers have been pushed to the database.\nRedirect to Results coming soon.'
+		);
 	}
 
 	getNameOfNumberBase(baseNumber: number) {
