@@ -1,4 +1,3 @@
-import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
 export const apiURL = 'http://localhost:3000';
