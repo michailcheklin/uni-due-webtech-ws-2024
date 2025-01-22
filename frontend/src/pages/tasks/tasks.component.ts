@@ -2,7 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP } from '../../module/sharedconstants';
+import {
+	LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP,
+	AMOUNT_OF_EXERCISES_PER_TASK,
+} from '../../module/sharedconstants';
 
 @Component({
 	selector: 'app-tasks',
@@ -14,7 +17,7 @@ import { LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP } from '../../module/sharedconstan
 export class TasksComponent implements OnInit {
 	taskID: string | null = '';
 	taskType: string | null = '';
-	answerInputs: string[] = Array(10).fill('');
+	answerInputs: string[] = Array(AMOUNT_OF_EXERCISES_PER_TASK).fill('');
 	tasks: {
 		index: number;
 		taskName: string;
@@ -38,7 +41,7 @@ export class TasksComponent implements OnInit {
 			this.targetBase = entry.targetBase;
 		}
 
-		for (let i = 0; i < 10; i++) {
+		for (let i = 0; i < AMOUNT_OF_EXERCISES_PER_TASK; i++) {
 			const randomNumber: number = this.generateRandomNumber();
 			debugger;
 			this.tasks.push({

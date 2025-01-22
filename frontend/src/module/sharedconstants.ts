@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 
 export const apiURL = 'http://localhost:3000';
 
+export const AMOUNT_OF_EXERCISES_PER_TASK = 10;
+
 /*
  * This map serves the purpose to associate the link list items
  * in the homepage and in the sidebar to the appropriate routes.
