@@ -16,10 +16,6 @@ app.use(cors({
   methods: ["GET", "POST", "PUT", "DELETE"],
 }))
 
-const taskRoutes = require("./routes/task-routes")
-
-app.use("/tasks", taskRoutes)
-
 /* App-wide logging middleware:
 Any request which is sent to the backend
 is logged to the console. This happens on any request
@@ -30,6 +26,12 @@ app.use((req, res, next) => {
   console.log(`${timestamp}: ${method} request to ${url} has been sent`)
   next();
 })
+
+const taskRoutes = require("./routes/task-routes")
+
+app.use("/tasks", taskRoutes)
+
+
 
 /* App-wide error handling middleware:
 If a server-internal error occurs anywhere in the application,
