@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +26,7 @@ export class TasksComponent implements OnInit {
 	sourceBase: number = 0;
 	targetBase: number = 0;
 
-	constructor(private route: ActivatedRoute) {}
+	route = inject(ActivatedRoute);
 
 	ngOnInit() {
 		this.taskID = this.route.snapshot.paramMap.get('taskID');
