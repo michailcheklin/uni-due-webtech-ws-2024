@@ -19,12 +19,15 @@ export class TutorialComponent implements OnInit {
 	type: string = '';
 
 	ngOnInit() {
+		/* Watch for the case if someone directly from the
+		tutorial page changes the type of the tutorial via the sidebar buttons.
+		If a different type has been selected, rerender the page */
 		this.route.paramMap.subscribe((params) => {
 			const newType = params.get('type') || '';
 			if (newType !== this.type) {
 				this.type = newType;
 				console.log(`Type changed to: ${this.type}`);
-				this.prepareTaskInDatabase(); // Reinitialize when the type changes
+				this.prepareTaskInDatabase();
 			}
 		});
 	}
