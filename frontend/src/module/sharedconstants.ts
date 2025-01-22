@@ -6,48 +6,47 @@ export const apiURL = 'http://localhost:3000';
 export const AMOUNT_OF_EXERCISES_PER_TASK = 10;
 
 /*
- * This map serves the purpose to associate the link list items
- * in the homepage and in the sidebar to the appropriate routes.
+ * This list saves the following data for each conversion mode:
+ * label - Used for buttons and in text
+ * abbreviation - Used for links and routing
+ * sourceBase - Used to determine the number base to parse
+ * 		the random number that was generated for the task to
+ * targetBase - Used to determine the number base to parse
+ * 		the expected result that is needed for a correct solution to
  */
-export const LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP = [
+export const CONVERSION_MODE_DATA = [
 	{
 		label: 'Binary to Decimal',
-		link: '/bin-dec',
 		abbreviation: 'bin-dec',
 		sourceBase: 2,
 		targetBase: 10,
 	},
 	{
 		label: 'Binary to Hexadecimal',
-		link: '/bin-hex',
 		abbreviation: 'bin-hex',
 		sourceBase: 2,
 		targetBase: 16,
 	},
 	{
 		label: 'Decimal to Binary',
-		link: '/dec-bin',
 		abbreviation: 'dec-bin',
 		sourceBase: 10,
 		targetBase: 2,
 	},
 	{
 		label: 'Decimal to Hexadecimal',
-		link: '/dec-hex',
 		abbreviation: 'dec-hex',
 		sourceBase: 10,
 		targetBase: 16,
 	},
 	{
 		label: 'Hexadecimal to Binary',
-		link: '/hex-bin',
 		abbreviation: 'hex-bin',
 		sourceBase: 16,
 		targetBase: 2,
 	},
 	{
 		label: 'Hexadecimal to Decimal',
-		link: '/hex-dec',
 		abbreviation: 'hex-dec',
 		sourceBase: 16,
 		targetBase: 10,

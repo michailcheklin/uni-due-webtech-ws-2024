@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
-	LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP,
+	CONVERSION_MODE_DATA,
 	AMOUNT_OF_EXERCISES_PER_TASK,
 	apiURL,
 } from '../../module/sharedconstants';
@@ -35,7 +35,7 @@ export class TasksComponent implements OnInit {
 		this.taskID = this.route.snapshot.paramMap.get('taskID');
 		this.taskType = this.route.snapshot.paramMap.get('type');
 
-		const entry = LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP.find(
+		const entry = CONVERSION_MODE_DATA.find(
 			(item) => item.abbreviation === this.taskType
 		);
 

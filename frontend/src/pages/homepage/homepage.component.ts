@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP } from '../../module/sharedconstants';
+import { CONVERSION_MODE_DATA } from '../../module/sharedconstants';
 import { ButtonWithLinkComponent } from '../../components/button-with-link/button-with-link.component';
 
 @Component({
@@ -10,5 +10,5 @@ import { ButtonWithLinkComponent } from '../../components/button-with-link/butto
 	styleUrl: './homepage.component.css',
 })
 export class HomepageComponent {
-	labelLinkMap = LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP;
+	labelLinkMap = CONVERSION_MODE_DATA;
 }

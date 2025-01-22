@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP } from '../../module/sharedconstants';
+import { CONVERSION_MODE_DATA } from '../../module/sharedconstants';
 import { ButtonWithLinkComponent } from '../button-with-link/button-with-link.component';
 import { changeRoute } from '../../module/sharedconstants';
 
@@ -13,7 +13,7 @@ import { changeRoute } from '../../module/sharedconstants';
 })
 export class SidebarComponent {
 	router = inject(Router);
-	sidebarLinkMap = LABEL_OF_EXERCISE_TYPES_TO_LINKS_MAP;
+	sidebarLinkMap = CONVERSION_MODE_DATA;
 	ngOnInit() {}
 
 	navigateToHomepage = () => changeRoute(this.router, '', {});
