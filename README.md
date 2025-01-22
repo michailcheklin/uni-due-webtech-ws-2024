@@ -11,8 +11,6 @@ This tool has the intention to give an opportunity to practise the conversion be
 -   Submission of answers via text field
 -   Feedback after submitting the answers
 
-## Screenshots
-
 ## Technology used
 
 -   MEAN Stack, i. e.
@@ -33,13 +31,20 @@ The sidebar contains quick links to reach the different conversion modes and to 
 
 In the homepage the project is briefly described. Below the description there are the links to the different conversion task types: BIN-DEC, BIN-HEX, DEC-BIN, DEC-HEX, HEX-BIN, HEX-DEC.
 
+![Homepage](./screenshots-for-readme/Homepage.png)
+
 ### Tutorials
 
 After selecting a conversion mode, a tutorial is shown which explains in detail and with examples on how to solve the conversion tasks of the corresponding mode. After having read the tutorial the button below links to the tasks.
 
+![Tutorial on the example of bin-dec conversion](<./screenshots-for-readme/Tutorial%20(example%20of%20bin-dec).png>)
+![Tutorial on the example of bin-dec conversion contd.](<./screenshots-for-readme/Tutorial%202nd%20part%20(example%20of%20bin-dec).png>)
+
 ### Task page
 
 In the task page the task is done. The answer is submitted by typing it into the text field provided. Clicking "Submit" links you to the next task until 10 tasks are done. Clicking "Submit" after the 10th task links you to the result page.
+
+![Task page on the example of bin-dec conversion](<./screenshots-for-readme/Task%20(example%20of%20bin-dec).png>)
 
 ### Result page
 
@@ -48,6 +53,8 @@ After having all tasks done, the results are shown. For every task is shown whet
 ### Error 404 page
 
 If an invalid route is entered, there will be a Error 404 page displayed. By providing a button to return to the homepage, the user gets the possibility to quickly correct the error to resume their visit.
+
+![Error 404 page](./screenshots-for-readme/Error%20404%20page.png)
 
 ## How to run and deploy the project
 
