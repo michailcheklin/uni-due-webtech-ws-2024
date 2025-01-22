@@ -21,9 +21,9 @@ Any request which is sent to the backend
 is logged to the console. This happens on any request
 anywhere in the app */
 app.use((req, res, next) => {
-  const {method, url} = req;
+  const {method, url, body} = req;
   const timestamp = new Date().toISOString();
-  console.log(`${timestamp}: ${method} request to ${url} has been sent`)
+  console.log(`${timestamp}: ${method} request to ${url} with the JSON body ${JSON.stringify(body)} has been sent`)
   next();
 })
 

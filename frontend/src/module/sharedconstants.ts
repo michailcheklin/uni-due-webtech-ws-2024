@@ -74,7 +74,9 @@ export const changeRoute = (
 	queryParams: Object
 ) => {
 	console.log(
-		`Attempting to navigate to ${newRoute} with the params ${queryParams}`
+		`Attempting to navigate to ${newRoute} with the params ${JSON.stringify(
+			queryParams
+		)}`
 	);
 
 	router.navigate([newRoute], { queryParams }).then(
