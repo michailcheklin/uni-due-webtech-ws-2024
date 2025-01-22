@@ -43,15 +43,12 @@ export class TasksComponent implements OnInit {
 
 		for (let i = 0; i < AMOUNT_OF_EXERCISES_PER_TASK; i++) {
 			const randomNumber: number = this.generateRandomNumber();
-			debugger;
 			this.tasks.push({
 				index: i,
 				taskName: randomNumber.toString(this.sourceBase),
 				correctAnswer: randomNumber.toString(this.targetBase),
 			});
-			debugger;
 		}
-		debugger;
 	}
 
 	generateRandomNumber(): number {
