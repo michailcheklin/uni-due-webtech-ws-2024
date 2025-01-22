@@ -55,6 +55,8 @@ exports.pushAnswerToTask = async (req, res) => {
         const {taskID, taskName, givenAnswer, correctAnswer} = body;
 
         const selectedTask = await Task.findById(taskID);
+
+        if(selectedTask){
         const currentAnswerList = selectedTask.tasks;
         const currentAmountOfAnswers = currentAnswerList.length
         currentAnswerList.push({
@@ -68,7 +70,11 @@ exports.pushAnswerToTask = async (req, res) => {
         res.status(201).json({
             message: "Successfully pushed answer to task"
         });
-
+    } else {
+        res.status(400).json({
+            message: "Task to push answer into does not exist"
+        })
+    }
 
     } catch(error){
         console.error("Error pushing answer")
