@@ -23,6 +23,11 @@ export class SolutioncountstatsComponent implements OnInit {
 	breakDownByTaskType: { type: string; amount: number }[] = [];
 
 	ngOnInit(): void {
+		/* Firstly all the tasks in the database are fetched filtered
+    by whether the answers were submitted. Based on the tasks
+    which have been finished, the amounts of solved tasks by 
+    conversion type is calculated */
+
 		this.taskService.getAllTasks().subscribe((data) => {
 			console.log(data);
 			this.allSolvedTasks = data.filter((x) => {
