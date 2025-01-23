@@ -1,9 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { apiURL } from '../../module/sharedconstants';
 import { CommonModule } from '@angular/common';
 import { ButtonWithLinkComponent } from '../../components/button-with-link/button-with-link.component';
+import { TaskService } from '../../services/task-service/task-service.service';
 
 @Component({
 	selector: 'app-tutorial',
@@ -13,7 +12,7 @@ import { ButtonWithLinkComponent } from '../../components/button-with-link/butto
 	imports: [CommonModule, ButtonWithLinkComponent],
 })
 export class TutorialComponent implements OnInit {
-	httpClient = inject(HttpClient);
+	taskService = inject(TaskService);
 	route = inject(ActivatedRoute);
 	taskID: string = '';
 	type: string = '';
@@ -33,15 +32,9 @@ export class TutorialComponent implements OnInit {
 	}
 
 	prepareTaskInDatabase() {
-		this.httpClient
-			.post(`${apiURL}/tasks/create-task`, { type: this.type })
-			.subscribe(
-				(response: any) => {
-					this.taskID = response.taskID;
-				},
-				(error: any) => {
-					console.error('Error creating task:', error);
-				}
-			);
+		this.taskService.createTask(this.type).subscribe((response) => {
+			this.taskID = response.taskID;
+			console.log(response.message);
+		});
 	}
 }

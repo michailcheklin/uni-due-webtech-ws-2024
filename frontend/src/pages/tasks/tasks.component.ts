@@ -7,7 +7,7 @@ import {
 	AMOUNT_OF_EXERCISES_PER_TASK,
 	apiURL,
 } from '../../module/sharedconstants';
-import { HttpClient } from '@angular/common/http';
+import { TaskService } from '../../services/task-service/task-service.service';
 
 @Component({
 	selector: 'app-tasks',
@@ -17,7 +17,7 @@ import { HttpClient } from '@angular/common/http';
 	imports: [CommonModule, FormsModule],
 })
 export class TasksComponent implements OnInit {
-	taskID: string | null = '';
+	taskID: string = '';
 	taskType: string | null = '';
 	answerInputs: string[] = Array(AMOUNT_OF_EXERCISES_PER_TASK).fill('');
 	tasks: {
@@ -29,10 +29,10 @@ export class TasksComponent implements OnInit {
 	targetBase: number = 0;
 
 	route = inject(ActivatedRoute);
-	httpClient = inject(HttpClient);
+	taskService = inject(TaskService);
 
 	ngOnInit() {
-		this.taskID = this.route.snapshot.paramMap.get('taskID');
+		this.taskID = this.route.snapshot.paramMap.get('taskID') ?? '';
 		this.taskType = this.route.snapshot.paramMap.get('type');
 
 		const entry = CONVERSION_MODE_DATA.find(
@@ -60,21 +60,14 @@ export class TasksComponent implements OnInit {
 
 	async redirectToResults() {
 		for (let i = 0; i < AMOUNT_OF_EXERCISES_PER_TASK; i++) {
-			this.httpClient
-				.put(`${apiURL}/tasks/push-answer`, {
-					taskID: this.taskID,
-					taskName: this.tasks[i].taskName,
-					givenAnswer: this.answerInputs[i],
-					correctAnswer: this.tasks[i].correctAnswer,
-				})
-				.subscribe(
-					(response) => {
-						console.log('Request successful:', response);
-					},
-					(error) => {
-						console.error('Request error:', error);
-					}
-				);
+			this.taskService
+				.pushAnswerToTask(
+					this.taskID,
+					this.tasks[i].taskName,
+					this.answerInputs[i],
+					this.tasks[i].correctAnswer
+				)
+				.subscribe((response) => console.log(response.message));
 		}
 
 		alert(
