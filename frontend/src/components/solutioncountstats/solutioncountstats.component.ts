@@ -20,6 +20,8 @@ export class SolutioncountstatsComponent implements OnInit {
   Tasks that were cancelled by quitting them without pressing "Submit" do not count. */
 	allSolvedTasks: Task[] = [];
 
+	/* Here is the breakdown of the amount of tasks solved by task conversion type.
+  Out of this variable the HTML of the table in the template is generated. */
 	breakDownByTaskType: { type: string; amount: number }[] = [];
 
 	ngOnInit(): void {
