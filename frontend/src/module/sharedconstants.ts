@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
 
-export const apiURL = 'http://localhost:3000';
+export const API_URL = 'http://localhost:3000';
 
 export const AMOUNT_OF_EXERCISES_PER_TASK = 10;
 

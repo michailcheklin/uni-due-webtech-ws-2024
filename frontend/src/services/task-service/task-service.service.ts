@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Task } from '../../models/task';
-import { apiURL } from '../../module/sharedconstants';
+import { API_URL } from '../../module/sharedconstants';
 
 @Injectable({
 	providedIn: 'root',
@@ -13,13 +13,13 @@ export class TaskService {
 
 	// Fetch all tasks
 	getAllTasks(): Observable<Task[]> {
-		return this.http.get<Task[]>(`${apiURL}/tasks/get-all-tasks`);
+		return this.http.get<Task[]>(`${API_URL}/tasks/get-all-tasks`);
 	}
 
 	// Create a new task
 	createTask(type: string): Observable<{ message: string; taskID: string }> {
 		return this.http.post<{ message: string; taskID: string }>(
-			`${apiURL}/tasks/create-task`,
+			`${API_URL}/tasks/create-task`,
 			{ type }
 		);
 	}
@@ -32,7 +32,7 @@ export class TaskService {
 		correctAnswer: string
 	): Observable<{ message: string }> {
 		return this.http.put<{ message: string }>(
-			`${apiURL}/tasks/push-answer`,
+			`${API_URL}/tasks/push-answer`,
 			{
 				taskID,
 				taskName,
@@ -47,7 +47,7 @@ export class TaskService {
 		taskID: string
 	): Observable<{ answers: Task['tasks'] }> {
 		return this.http.get<{ answers: Task['tasks'] }>(
-			`${apiURL}/tasks/get-answers-of-task-by-id`,
+			`${API_URL}/tasks/get-answers-of-task-by-id`,
 			{ params: { taskID } }
 		);
 	}

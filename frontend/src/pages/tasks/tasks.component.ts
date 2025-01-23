@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import {
 	CONVERSION_MODE_DATA,
 	AMOUNT_OF_EXERCISES_PER_TASK,
-	apiURL,
+	API_URL,
 } from '../../module/sharedconstants';
 import { TaskService } from '../../services/task-service/task-service.service';
 
