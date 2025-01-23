@@ -31,6 +31,10 @@ The sidebar contains quick links to reach the different conversion modes and to 
 
 In the homepage the project is briefly described. Below the description there are the links to the different conversion task types: BIN-DEC, BIN-HEX, DEC-BIN, DEC-HEX, HEX-BIN, HEX-DEC.
 
+### Usage statistics
+
+The usage statistics can be found on the homepage and display the total amount of solved task as well as a breakdown per conversion type. Only tasks that have been finished using the "Submit" button in the task view count for the statistics.
+
 ![Homepage](./screenshots-for-readme/Homepage.png)
 
 ### Tutorials
