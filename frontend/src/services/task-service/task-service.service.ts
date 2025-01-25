@@ -51,4 +51,13 @@ export class TaskService {
 			{ params: { taskID } }
 		);
 	}
+
+	getTypeOfTaskByID(taskID: string): Observable<{ type: string }> {
+		return this.http.get<{ type: string }>(
+			`${API_URL}/tasks/get-type-of-task-by-id`,
+			{
+				params: { taskID },
+			}
+		);
+	}
 }

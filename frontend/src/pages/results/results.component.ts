@@ -11,6 +11,7 @@ import { TaskService } from '../../services/task-service/task-service.service';
 	styleUrl: './results.component.css',
 })
 export class ResultsComponent {
+	taskType: string = '';
 	tasks: any[] = []; // Store tasks fetched from the backend
 	taskId: string = ''; // Store the taskID from the URL
 	loading: boolean = true; // To show loading state
@@ -41,6 +42,11 @@ export class ResultsComponent {
 		// For local testing
 		// this.http.get(`http://localhost:3000/${this.taskId}.json`)//tasks/get-answers-of-task-by-id/${this.taskId}')
 		// For deployment
+
+		this.taskService.getTypeOfTaskByID(this.taskId).subscribe((data) => {
+			this.taskType = data.type;
+		});
+
 		this.taskService.getAnswersOfTaskByID(this.taskId).subscribe({
 			next: (data) => {
 				console.log(data);
@@ -63,7 +69,7 @@ export class ResultsComponent {
 			const taskNameWords = task.taskName.split(' ');
 			const secondWord = taskNameWords[1] || ''; // Get the second word, or empty string if it doesn't exist
 
-			switch (task.type) {
+			switch (this.taskType) {
 				case 'bin-dec':
 					this.taskSrc = 'binary';
 					this.taskDst = 'decimal';

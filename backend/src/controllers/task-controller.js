@@ -102,3 +102,18 @@ exports.getAnswersOfTaskByID = async (req, res) => {
         res.status(500).json({ message: "Server error", error });
     }
 };
+
+exports.getTypeOfTaskByID = async(req, res) => {
+    const { taskID } = req.query; 
+    const foundTask = await Task.findById(taskID);
+    try{
+        if (foundTask) {
+            res.status(200).json({ type: foundTask.type }); 
+        } else {
+            res.status(400).json({ message: "Task with specified ID not found" });
+        }
+    } catch (error) {
+        console.error("Error retrieving type of the task");
+        res.status(500).json({ message: "Server error", error });
+    }
+}
