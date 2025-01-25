@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -8,6 +8,7 @@ import {
 	API_URL,
 } from '../../module/sharedconstants';
 import { TaskService } from '../../services/task-service/task-service.service';
+import { changeRoute } from '../../module/sharedconstants';
 
 @Component({
 	selector: 'app-tasks',
@@ -28,6 +29,7 @@ export class TasksComponent implements OnInit {
 	sourceBase: number = 0;
 	targetBase: number = 0;
 
+	router = inject(Router);
 	route = inject(ActivatedRoute);
 	taskService = inject(TaskService);
 
@@ -70,9 +72,7 @@ export class TasksComponent implements OnInit {
 				.subscribe((response) => console.log(response.message));
 		}
 
-		alert(
-			'Answers have been pushed to the database.\nRedirect to Results coming soon.'
-		);
+		changeRoute(this.router, `/results/${this.taskID}`, {});
 	}
 
 	getNameOfNumberBase(baseNumber: number) {
