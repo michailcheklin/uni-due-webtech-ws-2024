@@ -88,24 +88,17 @@ exports.pushAnswerToTask = async (req, res) => {
 /* This controller returns the answers submitted of the task 
 with given taskID */
 exports.getAnswersOfTaskByID = async (req, res) => {
-
-    try{
-
-        const {taskID} = req.body
-
+    try {
+        const { taskID } = req.query; 
         const foundTask = await Task.findById(taskID);
 
-        if(foundTask){
-            res.status(201).json({answers:foundTask.tasks})
+        if (foundTask) {
+            res.status(200).json({ answers: foundTask.tasks }); 
         } else {
-            res.status(400).json({message: "Task with specified ID not found"});
+            res.status(400).json({ message: "Task with specified ID not found" });
         }
-
     } catch (error) {
-        console.error("Error at retrieving the answers of task");
-        res.status(500).json({
-            message: "Server error", error
-        })
+        console.error("Error retrieving answers for the task");
+        res.status(500).json({ message: "Server error", error });
     }
-
-}
+};
