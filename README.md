@@ -64,6 +64,64 @@ If an invalid route is entered, there will be a Error 404 page displayed. By pro
 
 ## How to run and deploy the project
 
+### Prerequisites
+
+Install following software:
+
+-   **Node.js** with npm (to run TS code and to install the dependencies)
+    [Download Node.js](https://nodejs.org/)
+-   **MongoDB Compass**  
+    [Download MongoDB](https://www.mongodb.com/products/tools/compass)
+-   **Git** (to clone the project)
+    [Download Git](https://git-scm.com/)
+
+### Get the code
+
+Use the following command to clone the repository to your local machine:
+
+```bash
+git clone https://git.uni-due.de/spfikham/web-tech/
+```
+
+Navigate to the project directory
+
+### Install the dependencies
+
+Navigate to the backend folder:
+
+```bash
+cd ./backend
+npm install
+```
+
+Navigate to the frontend folder:
+
+```bash
+cd ../frontend
+npm install
+```
+
+### Run the application
+
+Navigate to the server folder and run the backend:
+
+```bash
+cd server
+npm start
+```
+
+The backend will start on the port 3000.
+
+In a new terminal, navigate to the client folder and run the Angular application:
+
+```bash
+Bearbeiten
+cd client
+ng serve
+```
+
+The frontend will be accessible at http://localhost:4200.
+
 ## Contributors
 
 ### Authors
