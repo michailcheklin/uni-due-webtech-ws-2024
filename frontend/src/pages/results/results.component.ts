@@ -65,9 +65,9 @@ export class ResultsComponent {
 
 	processTasks(tasks: any[]) {
 		this.tasks = tasks.map((task) => {
+			console.log(task);
 			// Split the taskName by spaces and take the second word if it exists
-			const taskNameWords = task.taskName.split(' ');
-			const secondWord = taskNameWords[1] || ''; // Get the second word, or empty string if it doesn't exist
+			const taskName = task.taskName;
 
 			switch (this.taskType) {
 				case 'bin-dec':
@@ -102,10 +102,10 @@ export class ResultsComponent {
 
 			return {
 				...task,
-				givenAnswer: task.givenAnswer || '0', // Default empty givenAnswer to "0"
+				givenAnswer: task.givenAnswer, // Default empty givenAnswer to "0"
 				expanded: false, // Add expanded property
 				correct: task.givenAnswer === task.correctAnswer, // Check if givenAnswer matches correctAnswer
-				taskName: secondWord, // Only set the second word of taskName
+				taskName, // Only set the second word of taskName
 			};
 		});
 	}
