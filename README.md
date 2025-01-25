@@ -103,20 +103,20 @@ npm install
 
 ### Run the application
 
-Navigate to the server folder and run the backend:
+Navigate to the backend folder and run the backend:
 
 ```bash
-cd server
+cd backend
 npm start
 ```
 
 The backend will start on the port 3000.
 
-In a new terminal, navigate to the client folder and run the Angular application:
+In a new terminal, navigate to the frontend folder and run the Angular application:
 
 ```bash
 Bearbeiten
-cd client
+cd frontend
 ng serve
 ```
 
