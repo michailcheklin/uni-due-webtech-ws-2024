@@ -54,6 +54,8 @@ In the task page the task is done. The answer is submitted by typing it into the
 
 After having all tasks done, the results are shown. For every task is shown whether the task was done correctly and a feedback message based on the percentage of correct tasks is displayed. The user gets the opportunity to do another task of the same conversion type or to return to the homepage.
 
+![Result page on example of hex-bin conversion](./screenshots-for-readme/Results%20page.png)
+
 ### Error 404 page
 
 If an invalid route is entered, there will be a Error 404 page displayed. By providing a button to return to the homepage, the user gets the possibility to quickly correct the error to resume their visit.
