@@ -107,7 +107,7 @@ Navigate to the backend folder and run the backend:
 
 ```bash
 cd backend
-npm start
+npm run dev
 ```
 
 The backend will start on the port 3000.
@@ -115,7 +115,6 @@ The backend will start on the port 3000.
 In a new terminal, navigate to the frontend folder and run the Angular application:
 
 ```bash
-Bearbeiten
 cd frontend
 ng serve
 ```
