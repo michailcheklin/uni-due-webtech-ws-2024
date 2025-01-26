@@ -25,9 +25,8 @@
 						</span>
 					</p>
 					<p class="task-name">
-						<b>Task: Convert {{ task.taskName }}</b> from
-						{{ taskSrc }} to {{ taskDst }} - You submitted
-						<b>{{ task.givenAnswer || 'no answer' }}</b>
+						<b>{{ task.taskName }}</b> in {{ taskSrc }} is
+						<b>{{ task.givenAnswer || 0 }}</b> in {{ taskDst }}
 					</p>
 					<!-- <p class="given-answer">{{ task.givenAnswer }}</p> -->
 					<button
