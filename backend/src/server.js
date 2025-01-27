@@ -32,11 +32,11 @@ const taskRoutes = require("./routes/task-routes");
 app.use("/tasks", taskRoutes);
 
 // Serve the Angular app from the 'dist' directory
-app.use(express.static(path.join(__dirname, "dist/client-app"))); // Replace 'your-angular-app-name' with your app's actual name
+app.use(express.static(path.join(__dirname, "../frontend/dist/client-app"))); // Replace 'your-angular-app-name' with your app's actual name
 
 // Redirect all other requests to the Angular app
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "dist/client-app/index.html")); // Replace 'your-angular-app-name'
+  res.sendFile(path.join(__dirname, "../frontend/dist/client-app/index.html")); // Replace 'your-angular-app-name'
 });
 
 // App-wide error handling middleware
