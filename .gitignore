@@ -15,7 +15,7 @@ bower_components/
 .env.*.local
 
 # Compiled source files
-#dist/
+dist/
 build/
 
 # Ignore the entire public folder, 
